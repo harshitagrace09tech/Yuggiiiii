@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yuggiiiii 💗</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+}
+
+body{
+  min-height:100vh;
+  padding:20px 14px 40px;
+  background:linear-gradient(135deg,#fff1f7,#ffd9e8,#fff8fb);
+  font-family:Arial,sans-serif;
+  color:#63263f;
+  overflow-x:hidden;
+}
+
+.card{
+  width:100%;
+  max-width:450px;
+  margin:auto;
+  padding:28px 18px 32px;
+  background:white;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(100,38,63,.15);
+  animation:cardIn 1s ease;
+}
+
+h1{
+  margin:0;
+  font-size:27px;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:15px;
+  color:#8a536a;
+  line-height:1.5;
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.map{
+  position:relative;
+  width:100%;
+  height:430px;
+  margin:22px 0;
+  background:#ffe5ef;
+  border-radius:25px;
+  overflow:hidden;
+}
+
+
+/* soft decorative map curves */
+
+.map::before{
+  content:"";
+  position:absolute;
+  width:320px;
+  height:180px;
+  left:-100px;
+  top:80px;
+  border:2px solid rgba(255,255,255,.6);
+  border-radius:50%;
+  transform:rotate(-25deg);
+}
+
+.map::after{
+  content:"";
+  position:absolute;
+  width:310px;
+  height:170px;
+  right:-110px;
+  bottom:45px;
+  border:2px solid rgba(255,255,255,.6);
+  border-radius:50%;
+  transform:rotate(22deg);
+}
+
+
+/* =========================
+   ONE WINDING ROUTE
+========================= */
+
+.route{
+  position:absolute;
+  inset:0;
+  z-index:3;
+}
+
+
+/* white road underneath */
+
+.road{
+  position:absolute;
+  height:16px;
+  background:white;
+  border-radius:20px;
+  transform-origin:left center;
+}
+
+
+/* pink route */
+
+.routeLine{
+  position:absolute;
+  height:5px;
+  background:#e95783;
+  border-radius:20px;
+  transform-origin:left center;
+  z-index:2;
+}
+
+
+/*
+START → CURVE → CURVE → CURVE → HYDERABAD
+*/
+
+.r1{
+  width:100px;
+  left:13%;
+  top:77%;
+  transform:rotate(-35deg);
+}
+
+.r2{
+  width:82px;
+  left:30%;
+  top:64%;
+  transform:rotate(25deg);
+}
+
+.r3{
+  width:105px;
+  left:44%;
+  top:70%;
+  transform:rotate(-35deg);
+}
+
+.r4{
+  width:90px;
+  left:62%;
+  top:57%;
+  transform:rotate(28deg);
+}
+
+.r5{
+  width:70px;
+  left:76%;
+  top:44%;
+  transform:rotate(-42deg);
+}
+
+
+/* white road copies */
+
+.w1{
+  width:100px;
+  left:13%;
+  top:77%;
+  transform:rotate(-35deg);
+}
+
+.w2{
+  width:82px;
+  left:30%;
+  top:64%;
+  transform:rotate(25deg);
+}
+
+.w3{
+  width:105px;
+  left:44%;
+  top:70%;
+  transform:rotate(-35deg);
+}
+
+.w4{
+  width:90px;
+  left:62%;
+  top:57%;
+  transform:rotate(28deg);
+}
+
+.w5{
+  width:70px;
+  left:76%;
+  top:44%;
+  transform:rotate(-42deg);
+}
+
+
+/* route dots */
+
+.routeDot{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#f39ab7;
+  border-radius:50%;
+  z-index:5;
+}
+
+.dot1{
+  left:28%;
+  top:68%;
+}
+
+.dot2{
+  left:44%;
+  top:66%;
+}
+
+.dot3{
+  left:61%;
+  top:63%;
+}
+
+.dot4{
+  left:76%;
+  top:49%;
+}
+
+
+/* =========================
+   LOCATIONS
+========================= */
+
+.place{
+  position:absolute;
+  z-index:15;
+  text-align:center;
+}
+
+.vadlapudi{
+  left:4%;
+  bottom:4%;
+}
+
+.hyderabad{
+  right:4%;
+  top:4%;
+}
+
+.pin{
+  font-size:29px;
+  animation:pinPulse 1.8s infinite;
+}
+
+.placeName{
+  display:block;
+  margin-top:3px;
+  padding:7px 10px;
+  background:white;
+  border-radius:15px;
+  font-size:12px;
+  font-weight:bold;
+  box-shadow:0 4px 12px rgba(100,38,63,.13);
+  white-space:nowrap;
+}
+
+
+/* =========================
+   MOVING HEART
+========================= */
+
+.travelHeart{
+  position:absolute;
+  z-index:20;
+  left:11%;
+  top:75%;
+  font-size:29px;
+  animation:travel 8s ease-in-out 1s forwards;
+}
+
+
+/*
+The heart follows the same route visually
+and stops close to Hyderabad.
+*/
+
+@keyframes travel{
+
+  0%{
+    left:11%;
+    top:75%;
+  }
+
+  12%{
+    left:24%;
+    top:64%;
+  }
+
+  25%{
+    left:36%;
+    top:69%;
+  }
+
+  40%{
+    left:50%;
+    top:59%;
+  }
+
+  55%{
+    left:63%;
+    top:64%;
+  }
+
+  70%{
+    left:72%;
+    top:53%;
+  }
+
+  84%{
+    left:78%;
+    top:43%;
+  }
+
+  100%{
+    left:82%;
+    top:34%;
+  }
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message{
+  margin-top:10px;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.small{
+  margin-top:16px;
+  font-size:15px;
+  line-height:1.55;
+  color:#8a536a;
+}
+
+
+/* =========================
+   BOTTOM HEART
+========================= */
+
+.heartSection{
+  margin-top:26px;
+  opacity:0;
+  transform:scale(.5) translateY(20px);
+  animation:heartAppear 1s ease 9.5s forwards;
+}
+
+.tapText{
+  font-size:17px;
+  font-weight:bold;
+  margin:7px 0;
+}
+
+.heartButton{
+  width:80px;
+  height:80px;
+  margin:13px auto;
+  border-radius:50%;
+  background:#e95783;
+  border:5px solid white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(233,87,131,.35);
+  animation:buttonPulse 1.2s infinite;
+}
+
+
+/* =========================
+   DELIVERY NOTE
+========================= */
+
+.note{
+  margin-top:22px;
+  padding:18px 15px;
+  border-radius:21px;
+  background:#fff0f6;
+  font-size:15px;
+  line-height:1.6;
+}
+
+.noteTitle{
+  font-size:18px;
+  font-weight:bold;
+}
+
+
+/* =========================
+   FLOATING EFFECTS
+========================= */
+
+.floatingHeart{
+  position:fixed;
+  z-index:100;
+  pointer-events:none;
+  font-size:23px;
+  animation:floatUp 3s linear forwards;
+}
+
+.sparkle{
+  position:fixed;
+  z-index:100;
+  pointer-events:none;
+  font-size:21px;
+  animation:sparkleUp 1.5s ease forwards;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes cardIn{
+
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes pinPulse{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.12);
+  }
+
+}
+
+@keyframes buttonPulse{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.1);
+  }
+
+}
+
+@keyframes heartAppear{
+
+  0%{
+    opacity:0;
+    transform:scale(.5) translateY(20px);
+  }
+
+  70%{
+    opacity:1;
+    transform:scale(1.12) translateY(0);
+  }
+
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+@keyframes floatUp{
+
+  from{
+    opacity:1;
+    transform:translateY(0) scale(.7);
+  }
+
+  to{
+    opacity:0;
+    transform:translateY(-320px) scale(1.4) rotate(15deg);
+  }
+
+}
+
+@keyframes sparkleUp{
+
+  from{
+    opacity:1;
+    transform:scale(.4);
+  }
+
+  to{
+    opacity:0;
+    transform:scale(1.7) translateY(-80px);
+  }
+
+}
+
+
+/* mobile */
+
+@media(max-width:370px){
+
+  .map{
+    height:400px;
+  }
+
+  h1{
+    font-size:23px;
+  }
+
+  .message{
+    font-size:17px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+
+<h1>
+Yuggiiiii… 👀💗
+</h1>
+
+
+<div class="subtitle">
+Ummm… I have a little something to send youuu 🤭✨
+</div>
+
+
+
+<!-- =========================
+     MAP
+========================= -->
+
+<div class="map">
+
+
+<div class="route">
+
+<!-- white roads -->
+
+<div class="road w1"></div>
+<div class="road w2"></div>
+<div class="road w3"></div>
+<div class="road w4"></div>
+<div class="road w5"></div>
+
+
+<!-- pink route -->
+
+<div class="routeLine r1"></div>
+<div class="routeLine r2"></div>
+<div class="routeLine r3"></div>
+<div class="routeLine r4"></div>
+<div class="routeLine r5"></div>
+
+
+<!-- dots -->
+
+<div class="routeDot dot1"></div>
+<div class="routeDot dot2"></div>
+<div class="routeDot dot3"></div>
+<div class="routeDot dot4"></div>
+
+</div>
+
+
+
+<!-- VADLAPUDI -->
+
+<div class="place vadlapudi">
+
+<div class="pin">
+📍
+</div>
+
+<div class="placeName">
+VADLAPUDI 🏠
+</div>
+
+</div>
+
+
+
+<!-- HYDERABAD -->
+
+<div class="place hyderabad">
+
+<div class="pin">
+📍
+</div>
+
+<div class="placeName">
+HYDERABAD 🫶🏻
+</div>
+
+</div>
+
+
+
+<!-- TRAVELLING HEART -->
+
+<div class="travelHeart">
+💗
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     MESSAGE
+========================= -->
+
+<div class="message">
+
+If I was there right now… 🫠❤️
+
+<br>
+
+I'd probably annoy you until you
+forgot whatever was making you upset. 🤭😂
+
+<br><br>
+
+But unfortunately…
+
+<br>
+
+<b>
+Vadlapudi → Hyderabad 😭📍
+</b>
+
+<br><br>
+
+So I'm sending a little piece of comfort
+all the way to youuu. 🥹💗
+
+</div>
+
+
+
+<div class="small">
+
+You don't have to tell me anything
+until you feel like talking. ❤️
+
+<br>
+
+But I'm still gonna be here annoying youuu. 😌🤭
+
+</div>
+
+
+
+<!-- =========================
+     BOTTOM HEART
+========================= -->
+
+<div class="heartSection">
+
+
+<div class="tapText">
+Your delivery reached almost thereee 👀💗
+</div>
+
+
+<div class="tapText">
+TAP THE HEART ❤️
+</div>
+
+
+<div
+class="heartButton"
+onclick="sendHearts()">
+
+❤️
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     DELIVERY NOTE
+========================= -->
+
+<div class="note">
+
+<div class="noteTitle">
+📦 Delivery updateee 👀💗
+</div>
+
+<br>
+
+Your delivery is almost there…
+
+<br>
+
+Just one tiny stop before Hyderabad. 🤭✨
+
+<br><br>
+
+<b>
+Note: Your actual delivery is waiting
+for you in the next linkggg 😭🫶🏻
+</b>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+function sendHearts(){
+
+  var emojis=[
+    "❤️",
+    "💗",
+    "💕",
+    "🫶🏻",
+    "🥹",
+    "🤭",
+    "✨"
+  ];
+
+  for(var i=0;i<30;i++){
+
+    setTimeout(function(){
+
+      var heart=document.createElement("div");
+
+      heart.className="floatingHeart";
+
+      heart.innerHTML=
+        emojis[
+          Math.floor(
+            Math.random()*emojis.length
+          )
+        ];
+
+      heart.style.left=
+        Math.random()*100+"vw";
+
+      heart.style.top=
+        (55+Math.random()*30)+"vh";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function(){
+        heart.remove();
+      },3000);
+
+    },i*60);
+
+  }
+
+}
+
+</script>
+
+
+</body>
+  </html>
